@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物载文脉 · 薪火相传｜辽宁省博物馆馆藏文物与传统工艺数字展</title>
+<style>
+:root{
+  --paper:#F4F7F3;
+  --paper-deep:#EAF0EB;
+  --card:#FFFFFF;
+  --brick:#B84A3C;
+  --brick-dark:#96382C;
+  --coral:#E4A093;
+  --coral-soft:#F7E6E1;
+  --ink:#2C2A27;
+  --ink-soft:#5C5852;
+  --muted:#8A857E;
+  --line:#E2D8D2;
+  --jade:#3F7A72;
+  --jade-soft:#E3EFEA;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --shadow:0 8px 30px rgba(72,52,44,.07);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 15% 10%,rgba(228,160,147,.10),transparent 42%),
+                   radial-gradient(circle at 85% 55%,rgba(63,122,114,.08),transparent 45%);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(244,247,243,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.seal{
+  width:36px;height:36px;border-radius:8px;background:var(--brick);color:#fff;
+  font-family:var(--serif);font-size:21px;display:flex;align-items:center;justify-content:center;
+  flex:none;box-shadow:0 2px 8px rgba(184,74,60,.25)
+}
+.brand{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--brick-dark);white-space:nowrap}
+.nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:6px 12px;border-radius:20px;font-size:13px;color:var(--ink-soft);white-space:nowrap;transition:.2s}
+.nav a:hover,.nav a.on{background:var(--coral-soft);color:var(--brick-dark)}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;padding:64px 0 88px;background:linear-gradient(160deg,#EDF4EE 0%,#F4F7F3 55%,#F9EFEA 100%)}
+.hero-mtn{position:absolute;left:0;bottom:0;width:100%;height:150px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;position:relative;z-index:2}
+.pill-tag{
+  display:inline-flex;align-items:center;gap:8px;background:var(--brick);color:#fff;
+  padding:5px 16px;border-radius:20px;font-size:12px;letter-spacing:.08em;margin-bottom:22px
+}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,5vw,54px);line-height:1.28;color:var(--brick-dark);letter-spacing:.04em}
+.hero h1 span{display:block;font-size:clamp(20px,2.6vw,28px);color:var(--ink-soft);margin-top:12px;font-weight:400;letter-spacing:.06em}
+.hero-desc{margin:24px 0 30px;color:var(--ink-soft);max-width:540px;font-size:15px}
+.hero-desc strong{color:var(--brick-dark)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:24px;
+  font-size:14px;font-weight:600;transition:.2s;cursor:pointer;border:1px solid transparent
+}
+.btn-main{background:var(--brick);color:#fff}
+.btn-main:hover{background:var(--brick-dark);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--brick-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--coral)}
+.hero-visual{position:relative}
+.hero-frame{
+  background:#fff;padding:14px;border-radius:18px;box-shadow:0 18px 48px rgba(72,52,44,.14);
+  border:1px solid var(--line);transform:rotate(1.2deg)
+}
+.hero-frame img{width:100%;height:360px;object-fit:cover;object-position:center 38%;border-radius:10px}
+.hero-caption{
+  margin-top:10px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px
+}
+.hero-caption b{color:var(--brick-dark);font-family:var(--serif);font-size:14px}
+.bird{position:absolute;right:-6px;top:-28px;width:76px;height:38px;opacity:.75}
+
+/* 通用章节 */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:34px}
+.sec-seal{
+  width:42px;height:42px;border-radius:9px;background:var(--brick);color:#fff;flex:none;
+  font-family:var(--serif);font-size:23px;display:flex;align-items:center;justify-content:center
+}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.2vw,32px);color:var(--brick-dark);line-height:1.35}
+.sec-head p{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.divider{height:1px;background:linear-gradient(90deg,var(--coral),var(--line) 45%,transparent);margin-top:14px}
+
+/* 序章 */
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--coral)}
+.stat-num{font-family:var(--serif);font-size:32px;color:var(--brick);line-height:1.2}
+.stat h3{font-size:15px;margin:8px 0 6px;color:var(--ink)}
+.stat p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.quote{
+  background:linear-gradient(120deg,#FAF0EC,#F5F8F4);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 30px;position:relative
+}
+.quote-mark{font-family:var(--serif);font-size:48px;color:var(--coral);line-height:.8;position:absolute;left:20px;top:16px}
+.quote p{font-family:var(--serif);font-size:17px;color:var(--brick-dark);line-height:1.9;padding-left:36px}
+.quote cite{display:block;text-align:right;font-style:normal;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* 筛选 */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{
+  padding:7px 16px;border-radius:20px;border:1px solid var(--line);background:#fff;
+  font-size:13px;color:var(--ink-soft);cursor:pointer;transition:.2s
+}
+.chip:hover{border-color:var(--coral)}
+.chip.on{background:var(--brick);color:#fff;border-color:var(--brick)}
+.count-tip{font-size:12px;color:var(--muted);margin-left:auto;align-self:center}
+
+/* 文物卡片 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;
+  display:flex;flex-direction:column
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(72,52,44,.12)}
+.card-img{position:relative;height:236px;background:#EDE9E3;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.04)}
+.card-img .era{
+  position:absolute;left:12px;top:12px;background:rgba(44,42,39,.72);color:#fff;
+  font-size:11px;padding:3px 10px;border-radius:12px;letter-spacing:.04em
+}
+.card-img .no{
+  position:absolute;right:12px;top:12px;background:rgba(255,255,255,.9);color:var(--brick);
+  font-family:var(--serif);font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px
+}
+.card-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-family:var(--serif);font-size:19px;color:var(--brick-dark);margin-bottom:6px;line-height:1.45}
+.card-body .lede{font-size:13px;color:var(--ink-soft);line-height:1.75;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:11px;padding:3px 9px;border-radius:10px;background:var(--jade-soft);color:var(--jade)}
+.tag.craft{background:var(--coral-soft);color:var(--brick-dark)}
+.card-more{margin-top:12px;font-size:12px;color:var(--brick);display:flex;align-items:center;gap:5px}
+
+/* 非遗映射 */
+.ich{background:linear-gradient(180deg,#EFF4EF,#F4F7F3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ich-intro{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:32px}
+.ich-intro h3{font-family:var(--serif);font-size:23px;color:var(--brick-dark);margin-bottom:12px}
+.ich-intro p{color:var(--ink-soft);font-size:14px}
+.ich-intro .banner{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ich-intro .banner img{width:100%;height:240px;object-fit:cover}
+.ich-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ich-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.ich-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ich-level{font-size:11px;padding:2px 9px;border-radius:10px;background:var(--brick);color:#fff;white-space:nowrap}
+.ich-level.prov{background:var(--jade)}
+.ich-item h4{font-family:var(--serif);font-size:17px;color:var(--brick-dark)}
+.ich-item p{font-size:13px;color:var(--ink-soft);line-height:1.75}
+.ich-link{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--jade)}
+.ich-link b{color:var(--brick-dark)}
+
+/* 文明脉络 */
+.traits{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:34px}
+.trait{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;box-shadow:var(--shadow)}
+.trait::before{content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--brick);border:3px solid var(--paper)}
+.trait b{display:block;font-family:var(--serif);font-size:18px;color:var(--brick-dark);text-align:center;margin-bottom:8px}
+.trait p{font-size:12px;color:var(--ink-soft);line-height:1.7}
+.trait small{display:block;margin-top:8px;font-size:11px;color:var(--jade);text-align:center}
+.action{
+  background:var(--brick-dark);color:#fff;border-radius:var(--radius);padding:30px 34px;
+  display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center
+}
+.action h3{font-family:var(--serif);font-size:23px;margin-bottom:8px}
+.action p{font-size:13px;opacity:.86}
+.action ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action li{background:rgba(255,255,255,.12);border-radius:9px;padding:10px 14px;font-size:13px}
+.action li b{color:#FFE2D8}
+
+/* 页脚 */
+footer{background:#2E2B28;color:#CFC9C1;padding:44px 0 32px;font-size:12px;line-height:1.9}
+footer h4{font-family:var(--serif);font-size:16px;color:#F2E7E1;margin-bottom:10px}
+footer ul{list-style:none;columns:2;column-gap:30px}
+footer li{break-inside:avoid;margin-bottom:4px}
+.notice{margin-top:20px;padding:14px 16px;border-left:3px solid var(--coral);background:rgba(255,255,255,.06);color:#E6DAD3}
+.foot-end{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9C958C}
+
+/* 详情弹窗 */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(32,28,25,.76);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.modal.show{display:flex}
+.modal-box{
+  background:var(--paper);width:min(980px,100%);max-height:92vh;overflow:auto;border-radius:16px;
+  display:grid;grid-template-columns:1fr 1fr;box-shadow:0 24px 70px rgba(0,0,0,.35)
+}
+.modal-img{background:#EDE9E3;display:flex;align-items:center;justify-content:center;min-height:340px;position:relative}
+.modal-img img{width:100%;height:100%;max-height:88vh;object-fit:contain}
+.modal-text{padding:32px 30px}
+.modal-kicker{font-size:12px;color:var(--brick);letter-spacing:.08em;margin-bottom:8px}
+.modal-text h3{font-family:var(--serif);font-size:26px;color:var(--brick-dark);line-height:1.4;margin-bottom:14px}
+.meta{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;font-size:13px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
+.meta dt{color:var(--muted)}
+.meta dd{color:var(--ink)}
+.modal-text p{font-size:14px;color:var(--ink-soft);margin-bottom:12px;text-align:justify}
+.modal-extra{background:#fff;border-left:3px solid var(--brick);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:var(--brick-dark);margin-top:14px}
+.modal-src{font-size:11px;color:var(--muted);margin-top:14px}
+.modal-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-nav button{
+  border:1px solid var(--line);background:#fff;color:var(--brick-dark);padding:7px 16px;
+  border-radius:18px;font-size:13px;cursor:pointer;transition:.2s
+}
+.modal-nav button:hover{background:var(--coral-soft)}
+.close{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(44,42,39,.72);color:#fff;font-size:20px;cursor:pointer;line-height:1}
+
+@media(max-width:900px){
+  .hero-grid,.ich-intro,.ich-list,.action{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .intro-grid{grid-template-columns:1fr}
+  .traits{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:42px 0 70px}
+  .hero-frame img{height:300px}
+  .modal-box{grid-template-columns:1fr;max-height:94vh}
+  .modal-img img{max-height:42vh}
+  .modal-text{padding:22px 20px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .brand{font-size:15px}
+  .hero h1{font-size:32px}
+  .gallery{grid-template-columns:1fr;gap:16px}
+  .card-img{height:230px}
+  .traits{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .action ul{grid-template-columns:1fr}
+  footer ul{columns:1}
+  .count-tip{width:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="seal">辽</div>
+    <div class="brand">物载文脉 · 薪火相传</div>
+    <nav class="nav" id="nav">
+      <a href="#intro">序章</a>
+      <a href="#gallery">文物图录</a>
+      <a href="#ich">文物里的非遗</a>
+      <a href="#traits">文明脉络</a>
+      <a href="#about">资料说明</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="hero-mtn" viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path d="M0 108 Q180 52 360 96 T720 82 T1080 100 T1440 68 L1440 150 L0 150 Z" fill="#E8A79B" opacity=".22"/>
+    <path d="M0 126 Q240 78 480 112 T960 98 T1440 108 L1440 150 L0 150 Z" fill="#D98A7B" opacity=".26"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill-tag">习近平新时代中国特色社会主义思想概论 · 小组实践数字展</div>
+      <h1>物载文脉<span>辽宁省博物馆馆藏文物与传统工艺展</span></h1>
+      <p class="hero-desc">
+        从五千年前红山文化的<strong>玉猪龙</strong>，到宋元明清的<strong>缂丝刺绣</strong>与<strong>辽代陶瓷</strong>，
+        一件件器物把中华文明的连续性、创新性、统一性、包容性、和平性写成可触摸的实物。
+        文物是凝固的技艺，非遗是流动的文脉——本展以辽博馆藏为线索，呈现“第二个结合”背后深厚的文明根基，
+        并致敬仍在今天被匠人双手延续的传统工艺。
+      </p>
+      <div class="btns">
+        <a class="btn btn-main" href="#gallery">浏览十件馆藏 →</a>
+        <a class="btn btn-ghost" href="#ich">查看非遗技艺对照</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="bird" viewBox="0 0 80 40"><path d="M4 24 Q18 8 32 20 Q42 8 54 18" fill="none" stroke="#B84A3C" stroke-width="2.2" stroke-linecap="round"/><path d="M50 11 Q60 3 70 10 Q75 5 79 9" fill="none" stroke="#B84A3C" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div class="hero-frame">
+        <img src="assets/yuzhulong.jpg" alt="辽宁省博物馆藏红山文化玉猪龙">
+        <div class="hero-caption"><b>红山文化 · 玉猪龙</b><span>辽宁省博物馆馆标原型｜建平县采集</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-seal">序</div>
+      <div><h2>为什么走进辽宁省博物馆</h2><p>PREFACE · 从一处展馆读懂一条文明脉络</p><div class="divider"></div></div>
+    </div>
+    <div class="intro-grid">
+      <div class="stat"><div class="stat-num">1949</div><h3>新中国建立的第一座博物馆</h3><p>前身为东北博物馆，2008年获评国家一级博物馆，2009年列为中央与地方共建国家级博物馆。</p></div>
+      <div class="stat"><div class="stat-num">近 12 万</div><h3>件（套）馆藏文物</h3><p>其中一级文物 494 件（套），上起旧石器时代、下至近现代，涵盖书画、陶瓷、丝绣、青铜等 20 个门类。</p></div>
+      <div class="stat"><div class="stat-num">三大特色</div><h3>红山玉器 · 辽瓷 · 缂丝刺绣</h3><p>晋唐宋元书画、宋元明清缂丝刺绣、红山文化玉器、商周窖藏青铜器与辽代陶瓷，构成独具特色的收藏体系。</p></div>
+    </div>
+    <div class="quote">
+      <div class="quote-mark">“</div>
+      <p>中华文明具有突出的连续性、创新性、统一性、包容性、和平性。只有全面深入了解中华文明的历史，才能更有效地推动中华优秀传统文化创造性转化、创新性发展。</p>
+      <cite>——习近平《在文化传承发展座谈会上的讲话》（2023年6月2日）</cite>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-seal">壹</div>
+      <div><h2>馆藏文物图录</h2><p>COLLECTION · 点击任一卡片查看完整解读与技艺关联</p><div class="divider"></div></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="ich" class="ich">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-seal">贰</div>
+      <div><h2>文物里的非遗</h2><p>HERITAGE · 物质载体与活态技艺的双线互证</p><div class="divider"></div></div>
+    </div>
+    <div class="ich-intro">
+      <div>
+        <h3>一件文物，是一段被物化的技艺</h3>
+        <p>文物记录的是“做成了什么”，非物质文化遗产保存的是“怎样做出来”。缂丝的“通经断纬”、顾绣的“半绣半绘”、耀州窑的刻花贴塑、辽瓷的二次烧成，都先在器物上留下实证，再在匠人的手中代代相传。</p>
+        <p style="margin-top:12px">辽宁省博物馆的特色收藏，恰好把这两条线连在一起：馆藏文物为非遗技艺提供历史坐标，活态传承让馆藏文物重新回到当代生活。这正是“推动中华优秀传统文化创造性转化、创新性发展”的具体路径。</p>
+      </div>
+      <div class="banner"><img src="assets/liaobo_hall.jpg" alt="辽宁省博物馆展厅"></div>
+    </div>
+    <div class="ich-list" id="ichList"></div>
+  </div>
+</section>
+
+<section id="traits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-seal">叁</div>
+      <div><h2>从五个突出特性到青年行动</h2><p>CONNECTION · 文物、理论与我们自身</p><div class="divider"></div></div>
+    </div>
+    <div class="traits">
+      <div class="trait"><b>连续性</b><p>红山玉猪龙将龙图腾与礼器传统上溯至五千年前；唐《簪花仕女图》延续工笔重彩一脉。</p><small>玉猪龙 · 簪花仕女图</small></div>
+      <div class="trait"><b>创新性</b><p>缂丝“通经断纬”、顾绣“画绣”不断吸收书画审美；辽瓷在皮囊形态上创制全新器型。</p><small>缂丝牡丹 · 顾绣 · 凤首瓶</small></div>
+      <div class="trait"><b>统一性</b><p>西周蟠龙盖罍承载中原礼制，花树状金步摇见证北方民族与中原礼俗的交融。</p><small>蟠龙盖罍 · 花树状金步摇</small></div>
+      <div class="trait"><b>包容性</b><p>五代耀州窑青瓷飞鱼形水盂出土于辽墓，契丹皮囊壶与中原制瓷工艺彼此成就。</p><small>青瓷飞鱼形水盂 · 鸡冠壶</small></div>
+      <div class="trait"><b>和平性</b><p>《瑞鹤图》以祥瑞意象寄托国泰民安之愿，文物与文创的当代传播促进文明交流互鉴。</p><small>瑞鹤图</small></div>
+    </div>
+    <div class="action">
+      <div>
+        <h3>把展柜里的文脉，接到青年手上</h3>
+        <p>学习“第二个结合”，不是背诵概念，而是让理论在实物、技艺与真实对话中变得可感可知。这是本小组在辽宁省博物馆参观、采访同学、线下研讨之后定下的行动清单。</p>
+      </div>
+      <ul>
+        <li><b>一本原著笔记</b>：精读两篇讲话，做原文摘抄与圈画</li>
+        <li><b>一次展馆参观</b>：带着问题看文物，记录展签与工艺</li>
+        <li><b>一场线下研讨</b>：辩清“第二个结合”为何是化学反应</li>
+        <li><b>一次公开分享</b>：用展板、短视频或讲解把文物讲给同龄人</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="wrap">
+    <h4>资料来源与图片说明</h4>
+    <ul>
+      <li>习近平：《在文化传承发展座谈会上的讲话》（2023年6月2日），《求是》2023年第17期</li>
+      <li>习近平：《开辟马克思主义中国化时代化新境界》（2023年6月30日），《求是》2023年第20期</li>
+      <li>辽宁省博物馆官网「藏品」「博物馆简介」「数字藏品」栏目（lnmuseum.com.cn）</li>
+      <li>辽宁省文化和旅游厅《全省博物馆馆藏一级文物名录》（2025年2月发布）</li>
+      <li>国务院《第一批国家级非物质文化遗产名录》（国发〔2006〕18号）、中国非物质文化遗产网</li>
+      <li>辽宁省人民政府《辽宁省国家级、省级非物质文化遗产代表性项目名录》（2025年10月更新）</li>
+      <li>《人民日报》2026年9月28日《源溯辽水 玉出红山》、辽宁省政府网《何以辽宁》相关报道</li>
+    </ul>
+    <div class="notice">
+      图片均为公开网络检索所得，经筛选用于本课程学习与非遗文化宣传展示，不作商业用途。
+      文中“技艺关联”指馆藏文物与相关传统工艺、非遗项目之间的源流或类型参照，不等同于该件文物本身即为某项非遗的申报作品。
+      正式对外发布或印刷前，请替换为自摄照片或取得相应图片授权。
+    </div>
+    <div class="foot-end">
+      <span>物载文脉 · 薪火相传｜《从“两个结合”看中华文明的现代生命力》小组实践配套数字展</span>
+      <span>2026 年 12 月 · 课程学习展示</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="close" id="closeBtn" aria-label="关闭">×</button>
+    <div class="modal-img"><img id="mImg" src="" alt=""></div>
+    <div class="modal-text">
+      <div class="modal-kicker" id="mKicker"></div>
+      <h3 id="mTitle"></h3>
+      <dl class="meta" id="mMeta"></dl>
+      <div id="mBody"></div>
+      <div class="modal-extra" id="mExtra"></div>
+      <div class="modal-src" id="mSrc"></div>
+      <div class="modal-nav">
+        <button id="prevBtn">← 上一件</button>
+        <span id="mIndex" style="font-size:12px;color:var(--muted)"></span>
+        <button id="nextBtn">下一件 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {
+    id:"yuzhulong", no:"01", title:"红山文化 · 玉猪龙", era:"新石器时代",
+    img:"assets/yuzhulong.jpg", traits:["连续性","创新性"],
+    craft:"红山制玉工艺", ich:"岫岩玉雕 / 阜新玛瑙雕（国家级非遗，玉雕传统参照）",
+    meta:{年代:"新石器时代红山文化，距今约6500—5000年",材质:"白色蛇纹石玉（蛇纹叶岩）",尺寸:"高15.7厘米、宽10.4厘米、厚4.3厘米",来源:"辽宁朝阳建平县采集，辽宁省博物馆藏"},
+    lede:"辽博馆标原型，被誉为“中华第一龙”的红山文化玉器代表。",
+    body:[
+      "玉猪龙肥首大耳、吻部前突、獠牙外露，身体蜷曲如环，扁圆厚重，背部钻有一孔。它集圆雕、线刻、钻孔、抛光等红山制玉工艺于一身，是已知红山文化玉猪龙中形体较大、形制最规整的一件。",
+      "学界多认为它与红山文化原始萨满信仰相关，是沟通人神的通灵法器与原始“礼器”；在牛河梁等遗址的墓葬中，玉猪龙成对佩戴于墓主人胸前，成为社会地位、等级与权力的象征。2006年辽博“十大镇馆之宝”全民评选中，玉猪龙得票遥遥领先，此后成为馆标形象。"
+    ],
+    extra:"与主题关联：玉猪龙将龙图腾与礼制传统的实证上溯五千余年，是中华文明“连续性”最具辨识度的物证；其玉雕技艺经岫岩玉雕、阜新玛瑙雕等当代非遗项目延续至今。",
+    src:"图源：辽宁省博物馆“古代辽宁”展厅实拍；《人民日报》2026年9月28日《源溯辽水 玉出红山》"
+  },
+  {
+    id:"panlonglei", no:"02", title:"西周卷体夔纹蟠龙盖罍", era:"西周",
+    img:"assets/panlonglei.jpg", traits:["统一性","连续性"],
+    craft:"青铜范铸工艺", ich:"传统青铜铸造与修复技艺（工艺参照）",
+    meta:{年代:"西周早期",尺寸:"通高44.5厘米",出土:"1973年辽宁喀左北洞村2号青铜器窖藏",收藏:"辽宁省博物馆藏"},
+    lede:"盖顶立体的盘龙与三层纹饰，见证中原礼制在辽西的传播与再造。",
+    body:[
+      "这件青铜盛酒礼器器身饱满，双耳衔环，盖顶铸出昂首盘绕的立体龙形，器身以卷体夔纹、雷纹等分层装饰，铸造工艺严谨，纹饰层次分明，是西周早期青铜艺术的经典代表作。",
+      "喀左一带多次出土西周青铜窖藏，说明中原礼乐制度与青铜铸造技术沿燕山南北传入辽西，并与当地文化结合。器物的庄重形制，正是“多元一体”格局在商周时期的实物注脚。"
+    ],
+    extra:"与主题关联：从礼器形制到纹饰语汇，中原与北方共享同一套礼制符号，体现中华文明“统一性”与“连续性”的历史根基。",
+    src:"图源：公开馆藏资料图；辽宁省博物馆数字藏品介绍、辽宁省文旅厅一级文物名录"
+  },
+  {
+    id:"feiyushuiyu", no:"03", title:"五代青瓷飞鱼形水盂", era:"五代",
+    img:"assets/feiyushuiyu.jpg", traits:["包容性","创新性"],
+    craft:"耀州窑青瓷刻划贴塑", ich:"耀州窑陶瓷烧制技艺（国家级非遗，Ⅷ-8）",
+    meta:{年代:"五代",窑口:"耀州窑",出土:"辽代墓葬出土",级别:"第三批禁止出国（境）展览文物"},
+    lede:"中原名窑的青瓷“飞鱼”，在辽墓中完成了一次跨越地域的文化旅行。",
+    body:[
+      "水盂以细腻白瓷胎施青釉，整体塑作跃出水面的飞鱼：鱼鳞与双翼以浮雕刻画，翅尾贴塑水珠纹，腹腔隔为前后两室，兼具文房实用与雕塑美感，釉色莹润青翠。",
+      "它出自五代耀州窑，却出土于辽代墓葬，是契丹与中原之间经贸往来、审美互通的直接实证。其烧造技艺所关联的耀州窑陶瓷烧制技艺，已列入第一批国家级非物质文化遗产名录。"
+    ],
+    extra:"与主题关联：一件器物同时承载中原窑火与草原葬俗，说明“第二个结合”所揭示的文明互鉴，在更长的历史时段中早有深例。",
+    src:"图源：公开馆藏资料图；辽宁省博物馆官方数字藏品介绍"
+  },
+  {
+    id:"jiguanhu", no:"04", title:"辽绿釉贴团龙菊花纹双孔鸡冠壶", era:"辽代",
+    img:"assets/jiguanhu.jpg", traits:["包容性","创新性"],
+    craft:"辽瓷低温铅釉与贴塑", ich:"辽瓷（辽宁省省级非遗代表性项目）",
+    meta:{年代:"辽（907—1125）",类别:"低温铅釉陶器",器型:"双孔鸡冠壶（皮囊壶）",收藏:"辽宁省博物馆藏"},
+    lede:"把契丹皮囊做成瓷器，游牧生活与中原窑艺在同一件器物上相遇。",
+    body:[
+      "鸡冠壶又称皮囊壶，形制直接来源于契丹族随骑携带的皮制水囊：顶部双孔供穿绳系带，壶身扁平以贴靠马侧。此件施绿釉，壶面贴塑团龙与菊花纹，把游牧器用转化为陶瓷艺术。",
+      "辽瓷承袭唐三彩与中原制瓷工艺，又依契丹生活需要创制出鸡冠壶、凤首瓶、穿带壶等全新器型，采用高温素烧、低温釉烧的二次烧成法，是文化交融与工艺创新的典范。"
+    ],
+    extra:"与主题关联：器形来自游牧、工艺来自中原、纹饰融汇多源，恰是“彼此契合、互相成就”的生动物质例证；辽瓷如今已作为辽宁省级非遗实现活态传承。",
+    src:"图源：公开馆藏资料图；辽宁省博物馆藏品目录、辽瓷非遗相关报道"
+  },
+  {
+    id:"fengshouping", no:"05", title:"辽黄釉划弦纹凤首瓶", era:"辽代中期",
+    img:"assets/fengshouping.jpg", traits:["包容性","创新性"],
+    craft:"辽瓷黄釉划花", ich:"辽瓷（辽宁省省级非遗代表性项目）",
+    meta:{年代:"辽代中期",尺寸:"高36.8厘米",形制:"凤首、竹节状长颈、广肩敛腹",收藏:"辽宁省博物馆藏"},
+    lede:"源于唐代胡瓶，成于辽代匠手，定格草原与中原审美的交融。",
+    body:[
+      "凤冠形花式杯口下，凤首张目曲喙，眼耳鼻眉刻画入微；竹节状长颈配广肩敛腹，底足外展，全器宛如一只临风伫立的凤鸟。黄釉莹亮，划弦纹简洁有力。",
+      "其形制源于唐代“胡瓶”，又巧妙借鉴中原制瓷技艺、融入草原民族审美趣味，诞生于辽代中期制瓷工艺鼎盛阶段，比例协调、工艺精湛，是辽瓷中罕见的精品。"
+    ],
+    extra:"与主题关联：从胡瓶到凤首瓶的形变，说明中华文明的包容性不是被动接纳，而是以我为主、融通转化，最终形成新的文化生命体。",
+    src:"图源：公开馆藏资料图；辽宁省博物馆官方数字藏品介绍"
+  },
+  {
+    id:"jinbuyao", no:"06", title:"西晋花树状金饰（金步摇）", era:"西晋",
+    img:"assets/jinbuyao.jpg", traits:["统一性","包容性"],
+    craft:"金银细金与锤揲", ich:"沈阳萃华花丝镶嵌等辽宁金银细工（技艺参照）",
+    meta:{年代:"西晋",类别:"金质头饰",级别:"国家一级文物",收藏:"辽宁省博物馆藏"},
+    lede:"枝干舒展、金叶摇曳，慕容鲜卑的审美与中原步摇礼俗在此合流。",
+    body:[
+      "花树状金饰以细金枝干层层伸展，缀以锤揲成形的桃形金叶，佩戴行走时金叶轻颤，故有“步摇”之名。构件纤细而结构繁复，展现出极高的金银细工水平。",
+      "此类金步摇常见于辽西鲜卑墓葬，既承袭汉代以来中原步摇的礼俗传统，又融入北方民族对树木、生命与装饰的独特理解，是十六国北朝时期民族交融的鲜明物证。"
+    ],
+    extra:"与主题关联：一件头饰上的多重文化基因，印证统一性与包容性并非抽象概念，而是沉淀在日常器物中的历史事实。",
+    src:"图源：公开展厅资料图；辽宁省文旅厅一级文物名录、辽宁省博物馆展览资料"
+  },
+  {
+    id:"kesi_mudan", no:"07", title:"南宋朱克柔缂丝《牡丹图》册页", era:"南宋",
+    img:"assets/kesi_mudan.jpg", traits:["创新性","连续性"],
+    craft:"缂丝“通经断纬”织造", ich:"苏州缂丝织造技艺（国家级非遗，Ⅷ-15）",
+    meta:{年代:"南宋",作者:"朱克柔",技法:"缂丝（通经断纬）",收藏:"辽宁省博物馆藏"},
+    lede:"一寸缂丝一寸金：以蚕丝为笔墨，织出与书画比肩的牡丹。",
+    body:[
+      "作品以蓝色桑蚕丝线为地，用黄色为主色调缂织一朵盛放牡丹，枝叶舒展、色阶细腻。缂丝不同于刺绣：刺绣是在织物上“锦上添花”，缂丝则是先在木机上挂经线，再以彩色纬线按纹样往复缂织，“无中生有”地织出整幅画面。",
+      "宋代缂丝名匠常以当代书画家作品为稿本，朱克柔是其中翘楚。织物在图案轮廓与色阶转换处呈现细密断痕，“承空观之，如雕镂之象”，故又称“刻丝”。辽博藏宋元明清缂丝刺绣精品，在国内享有盛誉。"
+    ],
+    extra:"与主题关联：缂丝技艺于2006年列入第一批国家级非遗名录（Ⅷ-15）。从宋代朱克柔到当代缂丝传承人，正说明非遗不是博物馆里的标本，而是活态延续的创造力。",
+    src:"图源：公开馆藏资料图（含织法局部）；辽宁卫视《当节气遇上文物》、中国非物质文化遗产网"
+  },
+  {
+    id:"guxiu_huaniao", no:"08", title:"明韩希孟刺绣花鸟册", era:"明代",
+    img:"assets/guxiu_huaniao.jpg", traits:["创新性","连续性"],
+    craft:"顾绣“画绣”技法", ich:"顾绣（国家级非遗，Ⅶ-17）",
+    meta:{年代:"明代",作者:"韩希孟",类别:"刺绣册页",级别:"国家一级文物"},
+    lede:"半绣半绘、以针代笔，把文人画的气韵绣进绢素。",
+    body:[
+      "顾绣由明代松江顾氏家族创立，韩希孟善画，以绣、画结合的方法摹绣宋元名迹，显著提升了绣品的艺术品格，世称“画绣”或“韩媛绣”。其特点是半绣半绘、补色借色、运用中间色化晕，绣面与题跋、印章相映成趣。",
+      "明代书画家董其昌赞其“精工夺巧，同侪不能望其项背”。顾绣是民间绣艺与文人画结合的产物，要求从业者兼具书画修养，2006年列入第一批国家级非物质文化遗产名录。"
+    ],
+    extra:"与主题关联：顾绣以“绣”续“画”、以“艺”载“文”，体现传统文化在技艺层面的创造性转化；其当代传承也提示我们，非遗保护关键在人。",
+    src:"图源：公开馆藏资料图；辽宁省文旅厅一级文物名录、中国非物质文化遗产网「顾绣」"
+  },
+  {
+    id:"ruihetu", no:"09", title:"北宋赵佶《瑞鹤图》卷", era:"北宋",
+    img:"assets/ruihetu.jpg", traits:["连续性","创新性"],
+    craft:"工笔设色与瘦金体题跋", ich:"古书画装裱修复技艺（辽宁省级非遗，技艺参照）",
+    meta:{年代:"北宋政和二年（1112）",作者:"宋徽宗赵佶",类别:"绢本设色手卷",级别:"国家一级文物、辽博镇馆之宝"},
+    lede:"十八只仙鹤盘旋端门，一幅画带动一座馆的观展热潮。",
+    body:[
+      "《瑞鹤图》绘汴京宣德门上空群鹤飞舞、二鹤止于鸱尾之端的祥瑞景象，石青色天空澄澈沉静，殿宇檐脊工笔严整，鹤姿各不相同。画后以赵佶独创的“瘦金体”自题诗序并落“天下一人”押，诗、书、画三者一体。",
+      "2024年国庆假期，这幅镇馆之宝在辽博“山河与共——辽金历史文化主题文物展”再度亮相，7天吸引近16万名观众，同比增长51.82%；围绕它设计的卷轴冰箱贴成为文创爆款，让古画真正走进日常生活。"
+    ],
+    extra:"与主题关联：从宫廷祥瑞图到当代文创符号，《瑞鹤图》的“出圈”说明中华优秀传统文化完全能够在守正基础上实现创新性发展。",
+    src:"图源：公开画作资料图；辽宁省政府网《〈瑞鹤图〉引“十一”观展大潮》（2024年10月9日）"
+  },
+  {
+    id:"zanhua_shinv", no:"10", title:"唐周昉《簪花仕女图》卷", era:"唐代",
+    img:"assets/zanhua_shinv.jpg", traits:["连续性","创新性"],
+    craft:"工笔重彩 · 三矾九染", ich:"传统绢本设色与工笔重彩技法（工艺参照）",
+    meta:{年代:"唐代",传作者:"周昉",尺寸:"纵46厘米、横180厘米",收藏:"辽宁省博物馆藏，国家一级文物"},
+    lede:"高髻簪花、薄纱披帛，一卷唐代贵族女性生活的“图像档案”。",
+    body:[
+      "全卷以工笔重彩描绘簪花仕女五人、执扇女侍一人，间以猧儿狗两只、白鹤一只、湖石与辛夷花树。人物发式高耸、簪插牡丹荷花，身着薄如蝉翼的纱质披帛，设色浓丽而雅致。",
+      "画作以高古游丝描与琴弦描勾勒衣纹，以朱砂、石青、石绿、蛤粉等矿物颜料经“三矾九染”层层晕染，历千年而色泽沉稳，代表唐代工笔重彩的最高水平，也是研究唐代服饰、妆容与宫廷生活的直观资料。"
+    ],
+    extra:"与主题关联：从唐代“周家样”到当代国风插画与服饰设计，传统审美范式始终在被重新激活，印证中华文明守正不守旧、尊古不复古的创新性。",
+    src:"图源：公开画作资料图；辽宁省博物馆官网藏品介绍"
+  }
+];
+
+const ICH = [
+  {level:"国家级非遗",code:"Ⅷ-15",name:"苏州缂丝织造技艺",text:"以木机、竹梭经“通经断纬”缂织五彩蚕丝，图案正反如一，承空观之如雕镂之象。2006年列入第一批国家级非遗名录。",link:"馆藏实证：南宋朱克柔缂丝《牡丹图》册页"},
+  {level:"国家级非遗",code:"Ⅶ-17",name:"顾绣",text:"半绣半绘、补色借色，以中间色化晕见长，是民间绣艺与文人画结合的“画绣”流派。2006年列入第一批国家级非遗名录。",link:"馆藏实证：明韩希孟刺绣花鸟册"},
+  {level:"国家级非遗",code:"Ⅷ-8",name:"耀州窑陶瓷烧制技艺",text:"以刻花、印花与青釉著称，宋代达到鼎盛。2006年列入第一批国家级非遗名录。",link:"馆藏实证：五代青瓷飞鱼形水盂（耀州窑，辽墓出土）"},
+  {level:"省级非遗",code:"辽宁",name:"辽瓷",text:"承袭唐三彩与中原窑艺，结合契丹皮木器形制创制鸡冠壶、凤首瓶等器，二次烧成，黄绿白三色分明；当代传承人推动活态转化。",link:"馆藏实证：辽绿釉双孔鸡冠壶、辽黄釉划弦纹凤首瓶"},
+  {level:"国家级非遗",code:"传统美术",name:"岫岩玉雕 · 阜新玛瑙雕",text:"辽宁重要的玉石雕刻传统，延续辽地数千年用玉、治玉经验，与红山文化玉器构成古今呼应。",link:"技艺参照：红山文化玉猪龙所代表的红山制玉工艺"}
+];
+
+const traitsOrder = ["全部","连续性","创新性","统一性","包容性","和平性"];
+let activeTrait = "全部", curIndex = 0;
+
+const filtersEl = document.getElementById('filters');
+traitsOrder.forEach(t=>{
+  const b=document.createElement('button');
+  b.className='chip'+(t==='全部'?' on':''); b.textContent=t;
+  b.onclick=()=>{activeTrait=t;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderGallery();};
+  filtersEl.appendChild(b);
+});
+const tip=document.createElement('span');tip.className='count-tip';filtersEl.appendChild(tip);
+
+function renderGallery(){
+  const list = DATA.filter(d=>activeTrait==='全部'||d.traits.includes(activeTrait));
+  tip.textContent='共 '+list.length+' 件展品';
+  const grid=document.getElementById('galleryGrid');
+  grid.innerHTML=list.map(d=>`
+    <article class="card" data-id="${d.id}">
+      <div class="card-img">
+        <img src="${d.img}" alt="${d.title}" loading="lazy">
+        <span class="era">${d.era}</span><span class="no">${d.no}</span>
+      </div>
+      <div class="card-body">
+        <h3>${d.title}</h3>
+        <p class="lede">${d.lede}</p>
+        <div class="tags">${d.traits.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag craft">${d.craft}</span></div>
+        <div class="card-more">查看完整解读 →</div>
+      </div>
+    </article>`).join('');
+  grid.querySelectorAll('.card').forEach(c=>c.onclick=()=>openModal(DATA.findIndex(d=>d.id===c.dataset.id)));
+}
+
+document.getElementById('ichList').innerHTML=ICH.map(x=>`
+  <div class="ich-item">
+    <div class="ich-top"><span class="ich-level ${x.level==='省级非遗'?'prov':''}">${x.level}</span><span style="font-size:11px;color:var(--muted)">${x.code}</span></div>
+    <h4>${x.name}</h4>
+    <p>${x.text}</p>
+    <div class="ich-link"><b>${x.link}</b></div>
+  </div>`).join('');
+
+const modal=document.getElementById('modal');
+function openModal(i){
+  curIndex=(i+DATA.length)%DATA.length;
+  const d=DATA[curIndex];
+  document.getElementById('mImg').src=d.img;
+  document.getElementById('mImg').alt=d.title;
+  document.getElementById('mKicker').textContent='馆藏 '+d.no+' ｜ '+d.era+' ｜ '+d.traits.join(' · ');
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mMeta').innerHTML=Object.entries(d.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  document.getElementById('mBody').innerHTML=d.body.map(p=>`<p>${p}</p>`).join('');
+  document.getElementById('mExtra').innerHTML='<b>技艺与非遗：</b>'+d.ich+'<br>'+d.extra;
+  document.getElementById('mSrc').textContent=d.src;
+  document.getElementById('mIndex').textContent=String(curIndex+1).padStart(2,'0')+' / '+DATA.length;
+  modal.classList.add('show');document.body.style.overflow='hidden';
+}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';}
+document.getElementById('closeBtn').onclick=closeModal;
+document.getElementById('prevBtn').onclick=()=>openModal(curIndex-1);
+document.getElementById('nextBtn').onclick=()=>openModal(curIndex+1);
+modal.onclick=e=>{if(e.target===modal)closeModal();};
+document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('show'))return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='ArrowLeft')openModal(curIndex-1);
+  if(e.key==='ArrowRight')openModal(curIndex+1);
+});
+
+const sections=['intro','gallery','ich','traits','about'];
+window.addEventListener('scroll',()=>{
+  let cur='intro';
+  sections.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=160)cur=id;});
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+renderGallery();
+</script>
+</body>
+</html>
